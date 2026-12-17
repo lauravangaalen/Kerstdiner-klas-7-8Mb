@@ -1,0 +1,984 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kerstdiner – Onze Klas</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@400;700&family=Nunito:wght@400;600;700&display=swap');
+
+    :root {
+      --rood: #c41e3a;
+      --donkerrood: #8b0000;
+      --goud: #d4af37;
+      --groen: #0b6b3a;
+      --creme: #fff8f0;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Nunito', sans-serif;
+      background: linear-gradient(180deg, #0a1628 0%, #1a0a2e 40%, #2d1b4e 100%);
+      color: #fff;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .sneeuw {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .sneeuwvlok {
+      position: absolute;
+      top: -20px;
+      color: rgba(255, 255, 255, 0.8);
+      font-size: 1rem;
+      animation: vallen linear infinite;
+    }
+
+    @keyframes vallen {
+      to { transform: translateY(100vh) rotate(360deg); }
+    }
+
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      background: rgba(10, 22, 40, 0.92);
+      backdrop-filter: blur(10px);
+      padding: 12px 20px;
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      z-index: 100;
+      border-bottom: 2px solid var(--goud);
+    }
+
+    nav a {
+      color: #fff;
+      text-decoration: none;
+      padding: 8px 18px;
+      border-radius: 20px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: all 0.25s;
+    }
+
+    nav a:hover {
+      background: var(--rood);
+      transform: translateY(-2px);
+    }
+
+    .muziek-knop {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 100;
+      background: var(--rood);
+      color: white;
+      border: 3px solid var(--goud);
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      font-size: 1.6rem;
+      cursor: pointer;
+      box-shadow: 0 4px 20px rgba(196, 30, 58, 0.5);
+      transition: transform 0.2s;
+    }
+
+    .muziek-knop:hover {
+      transform: scale(1.1);
+    }
+
+    section {
+      position: relative;
+      z-index: 2;
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 100px 20px 60px;
+    }
+
+    h1, h2 {
+      font-family: 'Mountains of Christmas', cursive;
+      text-align: center;
+    }
+
+    h1 {
+      font-size: 3.2rem;
+      color: var(--goud);
+      text-shadow: 0 0 20px rgba(212, 175, 55, 0.5);
+      margin-bottom: 10px;
+    }
+
+    h2 {
+      font-size: 2.4rem;
+      color: var(--goud);
+      margin-bottom: 30px;
+    }
+
+    h2::after {
+      content: "❄ ❄ ❄";
+      display: block;
+      font-size: 1rem;
+      margin-top: 8px;
+      letter-spacing: 8px;
+      opacity: 0.7;
+    }
+
+    .kaart {
+      background: rgba(255, 255, 255, 0.08);
+      border: 2px solid rgba(212, 175, 55, 0.4);
+      border-radius: 20px;
+      padding: 30px;
+      margin-bottom: 25px;
+      backdrop-filter: blur(8px);
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+    }
+
+    #home {
+      text-align: center;
+      padding-top: 140px;
+    }
+
+    #home p {
+      font-size: 1.25rem;
+      max-width: 600px;
+      margin: 20px auto 40px;
+      line-height: 1.6;
+      opacity: 0.95;
+    }
+
+    .kerst-emoji {
+      font-size: 4rem;
+      margin: 20px 0;
+      animation: wiebel 2s ease-in-out infinite;
+    }
+
+    @keyframes wiebel {
+      0%, 100% { transform: rotate(-5deg); }
+      50% { transform: rotate(5deg); }
+    }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+
+    @media (max-width: 650px) {
+      .menu-grid { grid-template-columns: 1fr; }
+      h1 { font-size: 2.4rem; }
+      h2 { font-size: 1.9rem; }
+      nav a { padding: 6px 12px; font-size: 0.85rem; }
+      .memory-bord { grid-template-columns: repeat(3, 1fr) !important; }
+    }
+
+    .menu-kolom h3 {
+      font-family: 'Mountains of Christmas', cursive;
+      font-size: 1.8rem;
+      color: var(--goud);
+      text-align: center;
+      margin-bottom: 18px;
+      padding-bottom: 10px;
+      border-bottom: 2px dashed rgba(212, 175, 55, 0.4);
+    }
+
+    .menu-lijst {
+      list-style: none;
+    }
+
+    .menu-lijst li {
+      padding: 12px 16px;
+      margin-bottom: 8px;
+      background: rgba(196, 30, 58, 0.12);
+      border-radius: 12px;
+      border-left: 4px solid var(--goud);
+      font-size: 1.08rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .menu-lijst li.meer {
+      background: rgba(212, 175, 55, 0.15);
+      border-left-color: var(--rood);
+      font-style: italic;
+      opacity: 0.9;
+    }
+
+    .spel-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+    }
+
+    .spel-kaart {
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 16px;
+      padding: 25px;
+      text-align: center;
+      border: 2px solid rgba(212, 175, 55, 0.3);
+      cursor: pointer;
+      transition: all 0.25s;
+    }
+
+    .spel-kaart:hover {
+      border-color: var(--goud);
+      transform: translateY(-5px);
+      background: rgba(212, 175, 55, 0.15);
+    }
+
+    .spel-kaart h3 {
+      color: var(--goud);
+      margin-bottom: 10px;
+      font-size: 1.25rem;
+    }
+
+    .memory-bord {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      max-width: 400px;
+      margin: 20px auto;
+    }
+
+    .memory-kaart {
+      aspect-ratio: 1;
+      background: var(--rood);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      cursor: pointer;
+      border: 3px solid var(--goud);
+      user-select: none;
+      transition: transform 0.3s;
+    }
+
+    .memory-kaart.omgedraaid {
+      background: #fff8f0;
+    }
+
+    .memory-kaart.gevonden {
+      opacity: 0.5;
+      pointer-events: none;
+    }
+
+
+    .quiz-optie:hover {
+      background: rgba(212, 175, 55, 0.25) !important;
+      border-color: var(--goud) !important;
+    }
+
+    .quiz-btn, .goud-btn {
+      display: inline-block;
+      margin: 15px auto 0;
+      background: var(--rood);
+      color: white;
+      border: none;
+      padding: 14px 32px;
+      border-radius: 30px;
+      font-size: 1.1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+
+    .goud-btn {
+      background: var(--goud);
+      color: #1a0a2e;
+    }
+
+    .quiz-btn:hover, .goud-btn:hover {
+      transform: scale(1.05);
+    }
+
+    footer {
+      text-align: center;
+      padding: 40px 20px;
+      color: rgba(255,255,255,0.6);
+      font-size: 0.95rem;
+      position: relative;
+      z-index: 2;
+    }
+  </style>
+</head>
+<body>
+  <div class="sneeuw" id="sneeuw"></div>
+
+  <nav>
+    <a href="#home">🏠 Home</a>
+    <a href="#menu">🍽️ Menu</a>
+    <a href="#quiz">🎄 Quiz</a>
+    <a href="#spelletjes">🎮 Spelletjes</a>
+  </nav>
+
+  <button class="muziek-knop" id="muziekBtn" title="Achtergrondmuziek aan/uit">🎵</button>
+  <audio id="achtergrondMuziek" loop preload="none">
+    <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-8.mp3" type="audio/mpeg">
+  </audio>
+
+  <section id="home">
+    <div class="kerst-emoji">🎄🎅🎁</div>
+    <h1>Kerstdiner</h1>
+    <p>Welkom bij het feestelijke kerstdiner van onze klas!<br>
+    Bekijk het menu, doe de kerstquiz en speel leuke kerstspelletjes.</p>
+    <p style="font-size: 1.1rem; color: var(--goud);">Fijne feestdagen! ✨</p>
+  </section>
+
+  <section id="menu">
+    <h2>🍽️ Kerstmenu</h2>
+    <div class="menu-grid">
+      <div class="kaart">
+        <div class="menu-kolom">
+          <h3>🥖 Hartig</h3>
+          <ul class="menu-lijst">
+            <li>🌭 Worstjes in bladerdeeg</li>
+            <li>🍕 Mini pizza's</li>
+            <li>🥖 Stokbrood met kruidenboter</li>
+            <li>🥒 Komkommer en tomaat</li>
+            <li>🍖 Gehaktballetjes</li>
+            <li>🌯 Wraps</li>
+            <li>🥐 Saucijzenbroodjes</li>
+            <li>🥚 Gevulde eieren</li>
+            <li class="meer">✨ En nog veel meer…</li>
+          </ul>
+        </div>
+      </div>
+      <div class="kaart">
+        <div class="menu-kolom">
+          <h3>🍰 Zoet</h3>
+          <ul class="menu-lijst">
+            <li>🥞 Poffertjes</li>
+            <li>🍓 Fruit spiesjes</li>
+            <li>🧁 Cupcakes</li>
+            <li>🥧 Mini appelflappen</li>
+            <li>🧇 Wafeltjes</li>
+            <li class="meer">✨ En nog veel meer…</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- QUIZ -->
+  <section id="quiz">
+    <h2>🎄 Kerstquiz</h2>
+    <div class="kaart" id="quiz-container">
+      <!-- vragen via JS -->
+    </div>
+    <div id="quiz-score" style="text-align:center; font-size:1.4rem; margin-top:20px; font-weight:700; color:var(--goud);"></div>
+    <button class="quiz-btn" id="quizOpnieuw" style="display:none;" onclick="startQuiz()">Opnieuw spelen</button>
+  </section>
+
+  <section id="spelletjes">
+    <h2>🎮 Spelletjes</h2>
+    <div class="spel-grid">
+      <div class="spel-kaart" onclick="startMemory()">
+        <h3>🧠 Memory</h3>
+        <p>Vind de bijpassende kerstkaartjes</p>
+      </div>
+      <div class="spel-kaart" onclick="startDobbel()">
+        <h3>🎲 Dobbelspel</h3>
+        <p>Gooi de dobbelsteen en speel mee</p>
+      </div>
+      <div class="spel-kaart" onclick="startRaad()">
+        <h3>❓ Raad het getal</h3>
+        <p>Raad het geheime kerstgetal (1-20)</p>
+      </div>
+      <div class="spel-kaart" onclick="startKoekje()">
+        <h3>🍪 Koekje bakken</h3>
+        <p>Bak een koekje zonder de kinderen wakker te maken</p>
+      </div>
+      <div class="spel-kaart" onclick="startCadeau()">
+        <h3>🎁 Cadeautjes vangen</h3>
+        <p>Klik op de vallende cadeautjes voordat ze weg zijn</p>
+      </div>
+      <div class="spel-kaart" onclick="startKlas()">
+        <h3>🏫 Klas-uitdaging</h3>
+        <p>Speel mee met de hele klas – één opdracht voor iedereen</p>
+      </div>
+    </div>
+
+    <div class="kaart" id="memory-container" style="display:none; margin-top:30px;">
+      <h3 style="text-align:center; color:var(--goud); margin-bottom:15px;">Kerst Memory</h3>
+      <div class="memory-bord" id="memory-bord"></div>
+      <p id="memory-status" style="text-align:center; margin-top:15px;"></p>
+      <button class="quiz-btn" onclick="startMemory()">Opnieuw</button>
+    </div>
+
+    <div class="kaart" id="dobbel-container" style="display:none; margin-top:30px; text-align:center;">
+      <h3 style="color:var(--goud); margin-bottom:20px;">🎲 Dobbelsteen</h3>
+      <div id="dobbel-resultaat" style="font-size:5rem; margin:20px 0;">🎲</div>
+      <button class="goud-btn" onclick="gooiDobbel()">Gooien!</button>
+      <p id="dobbel-tekst" style="margin-top:20px; font-size:1.2rem;"></p>
+    </div>
+
+    <div class="kaart" id="raad-container" style="display:none; margin-top:30px; text-align:center;">
+      <h3 style="color:var(--goud); margin-bottom:15px;">Raad het kerstgetal</h3>
+      <p>Ik denk aan een getal tussen 1 en 20…</p>
+      <input type="number" id="raad-input" min="1" max="20" placeholder="Jouw gok"
+             style="padding:12px; font-size:1.2rem; border-radius:10px; border:2px solid var(--goud); width:120px; text-align:center; margin:15px;">
+      <br>
+      <button class="goud-btn" onclick="checkRaad()">Raad!</button>
+      <p id="raad-feedback" style="margin-top:20px; font-size:1.2rem;"></p>
+      <button class="quiz-btn" onclick="startRaad()" style="display:none; margin-top:15px;" id="raad-opnieuw">Nieuw getal</button>
+    </div>
+
+    <div class="kaart" id="koekje-container" style="display:none; margin-top:30px; text-align:center;">
+      <h3 style="color:var(--goud); margin-bottom:10px;">🍪 Stille Koekjesbakker</h3>
+      <p style="margin-bottom:20px; opacity:0.9;">Bak het koekje klaar… maar maak niet te veel lawaai!</p>
+      <div style="font-size:2.5rem; margin-bottom:8px;" id="kinderen-status">😴😴😴</div>
+      <p id="kinderen-tekst" style="margin-bottom:20px; font-size:1.05rem;">De kinderen slapen… sssst</p>
+      <div style="margin-bottom:12px; text-align:left;">
+        <div style="display:flex; justify-content:space-between; font-size:0.95rem; margin-bottom:4px;">
+          <span>Koekje</span><span id="koekje-pct">0%</span>
+        </div>
+        <div style="background:rgba(255,255,255,0.15); border-radius:20px; height:22px; overflow:hidden; border:2px solid rgba(212,175,55,0.4);">
+          <div id="koekje-balk" style="height:100%; width:0%; background:linear-gradient(90deg,#d4af37,#c41e3a); border-radius:20px; transition:width 0.25s;"></div>
+        </div>
+      </div>
+      <div style="margin-bottom:22px; text-align:left;">
+        <div style="display:flex; justify-content:space-between; font-size:0.95rem; margin-bottom:4px;">
+          <span>Lawaai</span><span id="lawaai-pct">0%</span>
+        </div>
+        <div style="background:rgba(255,255,255,0.15); border-radius:20px; height:22px; overflow:hidden; border:2px solid rgba(212,175,55,0.4);">
+          <div id="lawaai-balk" style="height:100%; width:0%; background:linear-gradient(90deg,#2ecc71,#e74c3c); border-radius:20px; transition:width 0.2s;"></div>
+        </div>
+      </div>
+      <button id="roer-knop" class="goud-btn" onclick="roerKoekje()">🥄 Voorzichtig roeren</button>
+      <p id="koekje-feedback" style="margin-top:20px; font-size:1.15rem; min-height:1.5em;"></p>
+      <button class="quiz-btn" id="koekje-opnieuw" onclick="startKoekje()" style="display:none; margin-top:10px;">Opnieuw proberen</button>
+    </div>
+
+    <!-- Cadeautjes vangen -->
+    <div class="kaart" id="cadeau-container" style="display:none; margin-top:30px; text-align:center;">
+      <h3 style="color:var(--goud); margin-bottom:10px;">🎁 Cadeautjes vangen</h3>
+      <p style="margin-bottom:12px;">Klik snel op de cadeautjes! Je hebt 30 seconden.</p>
+      <div style="display:flex; justify-content:center; gap:30px; margin-bottom:12px; font-size:1.15rem;">
+        <span>Score: <strong id="cadeau-score">0</strong></span>
+        <span>Tijd: <strong id="cadeau-tijd">30</strong>s</span>
+      </div>
+      <div id="cadeau-veld" style="position:relative; height:320px; background:rgba(0,0,0,0.25); border-radius:16px; border:2px solid rgba(212,175,55,0.35); overflow:hidden; margin-bottom:15px;"></div>
+      <p id="cadeau-feedback" style="font-size:1.15rem; min-height:1.4em;"></p>
+      <button class="goud-btn" id="cadeau-start-knop" onclick="startCadeauSpel()">Start!</button>
+      <button class="quiz-btn" id="cadeau-opnieuw" onclick="startCadeau()" style="display:none;">Opnieuw</button>
+    </div>
+
+    <!-- Klas-uitdaging -->
+    <div class="kaart" id="klas-container" style="display:none; margin-top:30px; text-align:center;">
+      <h3 style="color:var(--goud); margin-bottom:10px;">🏫 Klas-uitdaging</h3>
+      <p style="margin-bottom:18px; opacity:0.9;">Voor de hele klas! Druk op de knop en doe de opdracht allemaal samen.</p>
+      <div id="klas-opdracht" style="background:rgba(212,175,55,0.15); border:3px solid var(--goud); border-radius:20px; padding:28px 20px; margin:0 auto 20px; max-width:520px; font-size:1.45rem; font-weight:700; line-height:1.4; min-height:90px; display:flex; align-items:center; justify-content:center;">
+        Druk op de knop voor de eerste uitdaging…
+      </div>
+      <p id="klas-nummer" style="margin-bottom:16px; opacity:0.8;">Uitdaging 0</p>
+      <button class="goud-btn" onclick="nieuweKlasUitdaging()" style="font-size:1.2rem; padding:16px 36px;">🎲 Nieuwe uitdaging</button>
+      <p id="klas-tip" style="margin-top:18px; font-size:1rem; opacity:0.75;">Tip: zet dit op het digibord, zodat iedereen mee kan doen!</p>
+    </div>
+  </section>
+
+  <footer>
+    Gemaakt met ❤️ voor het kerstdiner van onze klas • Fijne feestdagen! 🎄
+  </footer>
+
+  <script>
+    function maakSneeuw() {
+      const container = document.getElementById('sneeuw');
+      for (let i = 0; i < 40; i++) {
+        const vlok = document.createElement('div');
+        vlok.className = 'sneeuwvlok';
+        vlok.textContent = '❄';
+        vlok.style.left = Math.random() * 100 + 'vw';
+        vlok.style.animationDuration = (Math.random() * 5 + 5) + 's';
+        vlok.style.animationDelay = (Math.random() * 5) + 's';
+        vlok.style.fontSize = (Math.random() * 10 + 10) + 'px';
+        vlok.style.opacity = Math.random() * 0.7 + 0.3;
+        container.appendChild(vlok);
+      }
+    }
+    maakSneeuw();
+
+    const audio = document.getElementById('achtergrondMuziek');
+    const muziekBtn = document.getElementById('muziekBtn');
+    let speelt = false;
+    audio.volume = 0.10;
+
+    muziekBtn.addEventListener('click', () => {
+      if (speelt) {
+        audio.pause();
+        muziekBtn.textContent = '🎵';
+      } else {
+        audio.play().catch(() => {});
+        muziekBtn.textContent = '🔇';
+      }
+      speelt = !speelt;
+    });
+
+
+    // ========== KERSTQUIZ ==========
+    const quizVragen = [
+      {
+        vraag: "Wanneer is Eerste Kerstdag in Nederland?",
+        opties: ["24 december", "25 december", "26 december", "1 januari"],
+        antwoord: 1
+      },
+      {
+        vraag: "Hoe noemen we 26 december in Nederland?",
+        opties: ["Kerstavond", "Eerste Kerstdag", "Tweede Kerstdag", "Oudjaarsdag"],
+        antwoord: 2
+      },
+      {
+        vraag: "Hoe heet de avond van 24 december?",
+        opties: ["Sintavond", "Kerstavond", "Oudejaarsavond", "Driekoningen"],
+        antwoord: 1
+      },
+      {
+        vraag: "Welke kleur is de jas van de Kerstman meestal?",
+        opties: ["Blauw", "Groen", "Rood", "Geel"],
+        antwoord: 2
+      },
+      {
+        vraag: "Hoe heet het beroemde rendier met de rode neus?",
+        opties: ["Dasher", "Prancer", "Rudolph", "Blitzen"],
+        antwoord: 2
+      },
+      {
+        vraag: "Wat zetten mensen vaak in huis met kerst?",
+        opties: ["Een palmboom", "Een kerstboom", "Een appelboom", "Een cactus"],
+        antwoord: 1
+      },
+      {
+        vraag: "Wat eet de Kerstman graag als hij langs komt, volgens de verhalen?",
+        opties: ["Pizza", "Koekjes en melk", "Broccoli", "Snoep van Sinterklaas"],
+        antwoord: 1
+      },
+      {
+        vraag: "Waar woont de Kerstman in de meeste verhalen?",
+        opties: ["Op de Zuidpool", "Op de Noordpool", "In Spanje", "In een kasteel in Duitsland"],
+        antwoord: 1
+      },
+      {
+        vraag: "Welk dier trekt traditioneel de slee van de Kerstman?",
+        opties: ["Paarden", "Honden", "Rendieren", "IJsberen"],
+        antwoord: 2
+      },
+      {
+        vraag: "Wat hangt er soms in de deuropening met kerst, waarbij mensen elkaar een kus geven?",
+        opties: ["Een lampion", "Maretak (mistletoe)", "Een vlag", "Een bel"],
+        antwoord: 1
+      }
+    ];
+
+    let quizVraagNr = 0;
+    let quizScore = 0;
+
+    function startQuiz() {
+      quizVraagNr = 0;
+      quizScore = 0;
+      document.getElementById('quiz-score').textContent = '';
+      document.getElementById('quizOpnieuw').style.display = 'none';
+      toonQuizVraag();
+    }
+
+    function toonQuizVraag() {
+      const container = document.getElementById('quiz-container');
+      if (quizVraagNr >= quizVragen.length) {
+        container.innerHTML = '<p style="text-align:center; font-size:1.35rem;">Je bent klaar met de quiz! 🎉</p>';
+        document.getElementById('quiz-score').textContent = 'Jouw score: ' + quizScore + ' van de ' + quizVragen.length;
+        document.getElementById('quizOpnieuw').style.display = 'block';
+        return;
+      }
+
+      const v = quizVragen[quizVraagNr];
+      let html = '<div style="margin-bottom:8px; opacity:0.75;">Vraag ' + (quizVraagNr + 1) + ' van ' + quizVragen.length + '</div>';
+      html += '<h3 style="font-size:1.25rem; margin-bottom:18px; color:#fff;">' + v.vraag + '</h3>';
+      html += '<div style="display:grid; gap:10px;">';
+      v.opties.forEach((optie, i) => {
+        html += '<div class="quiz-optie" onclick="kiesQuizAntwoord(' + i + ')" style="background:rgba(255,255,255,0.1); border:2px solid rgba(255,255,255,0.2); padding:14px 18px; border-radius:12px; cursor:pointer; font-size:1.05rem;">' + optie + '</div>';
+      });
+      html += '</div>';
+      container.innerHTML = html;
+    }
+
+    function kiesQuizAntwoord(index) {
+      const v = quizVragen[quizVraagNr];
+      const opties = document.querySelectorAll('.quiz-optie');
+      opties.forEach(o => { o.style.pointerEvents = 'none'; });
+
+      if (index === v.antwoord) {
+        opties[index].style.background = 'rgba(11, 107, 58, 0.55)';
+        opties[index].style.borderColor = '#2ecc71';
+        quizScore++;
+      } else {
+        opties[index].style.background = 'rgba(196, 30, 58, 0.45)';
+        opties[index].style.borderColor = '#e74c3c';
+        opties[v.antwoord].style.background = 'rgba(11, 107, 58, 0.55)';
+        opties[v.antwoord].style.borderColor = '#2ecc71';
+      }
+
+      setTimeout(() => {
+        quizVraagNr++;
+        toonQuizVraag();
+      }, 1100);
+    }
+
+    // Start quiz bij laden
+    if (document.getElementById('quiz-container')) {
+      startQuiz();
+    }
+
+
+    function verbergSpellen() {
+      document.getElementById('memory-container').style.display = 'none';
+      document.getElementById('dobbel-container').style.display = 'none';
+      document.getElementById('raad-container').style.display = 'none';
+      document.getElementById('koekje-container').style.display = 'none';
+      document.getElementById('cadeau-container').style.display = 'none';
+      document.getElementById('klas-container').style.display = 'none';
+      stopCadeauSpel();
+    }
+
+    const symbolen = ['🎄', '🎅', '🎁', '⭐', '❄️', '🦌', '🍪', '🔔'];
+    let memoryKaarten = [];
+    let omgedraaid = [];
+    let gevonden = 0;
+    let magKlikken = true;
+
+    function startMemory() {
+      verbergSpellen();
+      document.getElementById('memory-container').style.display = 'block';
+      memoryKaarten = [...symbolen, ...symbolen].sort(() => Math.random() - 0.5);
+      omgedraaid = [];
+      gevonden = 0;
+      magKlikken = true;
+      const bord = document.getElementById('memory-bord');
+      bord.innerHTML = '';
+      memoryKaarten.forEach((sym, i) => {
+        const kaart = document.createElement('div');
+        kaart.className = 'memory-kaart';
+        kaart.textContent = '?';
+        kaart.onclick = () => draaiKaart(i, kaart);
+        bord.appendChild(kaart);
+      });
+      document.getElementById('memory-status').textContent = '';
+    }
+
+    function draaiKaart(index, element) {
+      if (!magKlikken || omgedraaid.includes(index) || element.classList.contains('gevonden')) return;
+      element.textContent = memoryKaarten[index];
+      element.classList.add('omgedraaid');
+      omgedraaid.push(index);
+      if (omgedraaid.length === 2) {
+        magKlikken = false;
+        const [a, b] = omgedraaid;
+        if (memoryKaarten[a] === memoryKaarten[b]) {
+          document.querySelectorAll('.memory-kaart')[a].classList.add('gevonden');
+          document.querySelectorAll('.memory-kaart')[b].classList.add('gevonden');
+          gevonden++;
+          omgedraaid = [];
+          magKlikken = true;
+          if (gevonden === symbolen.length) {
+            document.getElementById('memory-status').textContent = '🎉 Goed gedaan! Alle paren gevonden!';
+          }
+        } else {
+          setTimeout(() => {
+            document.querySelectorAll('.memory-kaart')[a].textContent = '?';
+            document.querySelectorAll('.memory-kaart')[b].textContent = '?';
+            document.querySelectorAll('.memory-kaart')[a].classList.remove('omgedraaid');
+            document.querySelectorAll('.memory-kaart')[b].classList.remove('omgedraaid');
+            omgedraaid = [];
+            magKlikken = true;
+          }, 800);
+        }
+      }
+    }
+
+    function startDobbel() {
+      verbergSpellen();
+      document.getElementById('dobbel-container').style.display = 'block';
+      document.getElementById('dobbel-resultaat').textContent = '🎲';
+      document.getElementById('dobbel-tekst').textContent = '';
+    }
+
+    function gooiDobbel() {
+      const worp = Math.floor(Math.random() * 6) + 1;
+      const emojis = ['⚀', '⚁', '⚂', '⚃', '⚄', '⚅'];
+      document.getElementById('dobbel-resultaat').textContent = emojis[worp - 1];
+      const teksten = [
+        "1 – Doe een kerst-dansje!",
+        "2 – Zing een stukje van een kerstliedje",
+        "3 – Vertel een grappig verhaal",
+        "4 – Geef iemand een high-five",
+        "5 – Doe de Kerstman na",
+        "6 – Jij mag iets leuks bedenken!"
+      ];
+      document.getElementById('dobbel-tekst').textContent = teksten[worp - 1];
+    }
+
+    let geheimGetal = 0;
+
+    function startRaad() {
+      verbergSpellen();
+      document.getElementById('raad-container').style.display = 'block';
+      geheimGetal = Math.floor(Math.random() * 20) + 1;
+      document.getElementById('raad-feedback').textContent = '';
+      document.getElementById('raad-input').value = '';
+      document.getElementById('raad-opnieuw').style.display = 'none';
+    }
+
+    function checkRaad() {
+      const gok = parseInt(document.getElementById('raad-input').value);
+      const feedback = document.getElementById('raad-feedback');
+      if (isNaN(gok) || gok < 1 || gok > 20) {
+        feedback.textContent = 'Vul een getal tussen 1 en 20 in!';
+        return;
+      }
+      if (gok === geheimGetal) {
+        feedback.textContent = '🎉 Juist! Het was ' + geheimGetal + '!';
+        document.getElementById('raad-opnieuw').style.display = 'inline-block';
+      } else if (gok < geheimGetal) {
+        feedback.textContent = 'Hoger! 👆';
+      } else {
+        feedback.textContent = 'Lager! 👇';
+      }
+    }
+
+    let koekjeVoortgang = 0;
+    let lawaai = 0;
+    let koekjeKlaar = false;
+    let laatsteRoer = 0;
+
+    function startKoekje() {
+      verbergSpellen();
+      document.getElementById('koekje-container').style.display = 'block';
+      koekjeVoortgang = 0;
+      lawaai = 0;
+      koekjeKlaar = false;
+      laatsteRoer = 0;
+      document.getElementById('koekje-balk').style.width = '0%';
+      document.getElementById('koekje-pct').textContent = '0%';
+      document.getElementById('lawaai-balk').style.width = '0%';
+      document.getElementById('lawaai-pct').textContent = '0%';
+      document.getElementById('kinderen-status').textContent = '😴😴😴';
+      document.getElementById('kinderen-tekst').textContent = 'De kinderen slapen… sssst';
+      document.getElementById('koekje-feedback').textContent = '';
+      document.getElementById('koekje-opnieuw').style.display = 'none';
+      document.getElementById('roer-knop').disabled = false;
+      document.getElementById('roer-knop').style.opacity = '1';
+    }
+
+    function roerKoekje() {
+      if (koekjeKlaar) return;
+      const nu = Date.now();
+      const verschil = nu - laatsteRoer;
+
+      if (laatsteRoer > 0 && verschil < 400) {
+        lawaai += 18;
+      } else if (laatsteRoer > 0 && verschil < 700) {
+        lawaai += 10;
+      } else {
+        lawaai += 3;
+      }
+      laatsteRoer = nu;
+      lawaai = Math.min(100, lawaai);
+
+      if (verschil >= 500 || laatsteRoer === nu) {
+        koekjeVoortgang += 8;
+      } else {
+        koekjeVoortgang += 3;
+      }
+      koekjeVoortgang = Math.min(100, koekjeVoortgang);
+
+      document.getElementById('koekje-balk').style.width = koekjeVoortgang + '%';
+      document.getElementById('koekje-pct').textContent = Math.round(koekjeVoortgang) + '%';
+      document.getElementById('lawaai-balk').style.width = lawaai + '%';
+      document.getElementById('lawaai-pct').textContent = Math.round(lawaai) + '%';
+
+      if (lawaai >= 100) {
+        document.getElementById('kinderen-status').textContent = '😱😱😱';
+        document.getElementById('kinderen-tekst').textContent = 'Oh nee! De kinderen zijn wakker!';
+        document.getElementById('koekje-feedback').textContent = '💥 Te veel lawaai… het koekje is mislukt.';
+        document.getElementById('roer-knop').disabled = true;
+        document.getElementById('roer-knop').style.opacity = '0.5';
+        document.getElementById('koekje-opnieuw').style.display = 'inline-block';
+        koekjeKlaar = true;
+        return;
+      } else if (lawaai >= 70) {
+        document.getElementById('kinderen-status').textContent = '😕😴😕';
+        document.getElementById('kinderen-tekst').textContent = 'De kinderen beginnen te bewegen… stil!';
+      } else if (lawaai >= 40) {
+        document.getElementById('kinderen-status').textContent = '😴😐😴';
+        document.getElementById('kinderen-tekst').textContent = 'Er is wat geritsel… wees voorzichtig';
+      } else {
+        document.getElementById('kinderen-status').textContent = '😴😴😴';
+        document.getElementById('kinderen-tekst').textContent = 'De kinderen slapen… sssst';
+      }
+
+      if (koekjeVoortgang >= 100) {
+        document.getElementById('koekje-feedback').textContent = '🎉 Perfect! Het koekje is klaar en de kinderen slapen nog!';
+        document.getElementById('kinderen-status').textContent = '😴🍪😴';
+        document.getElementById('roer-knop').disabled = true;
+        document.getElementById('roer-knop').style.opacity = '0.5';
+        document.getElementById('koekje-opnieuw').style.display = 'inline-block';
+        koekjeKlaar = true;
+      }
+    }
+
+    setInterval(() => {
+      if (koekjeKlaar || document.getElementById('koekje-container').style.display === 'none') return;
+      if (lawaai > 0) {
+        lawaai = Math.max(0, lawaai - 2);
+        document.getElementById('lawaai-balk').style.width = lawaai + '%';
+        document.getElementById('lawaai-pct').textContent = Math.round(lawaai) + '%';
+      }
+    }, 400);
+
+    // ========== CADEAUTJES VANGEN ==========
+    let cadeauScore = 0;
+    let cadeauTijd = 30;
+    let cadeauTimer = null;
+    let cadeauSpawn = null;
+    let cadeauActief = false;
+
+    function startCadeau() {
+      verbergSpellen();
+      document.getElementById('cadeau-container').style.display = 'block';
+      document.getElementById('cadeau-veld').innerHTML = '';
+      document.getElementById('cadeau-score').textContent = '0';
+      document.getElementById('cadeau-tijd').textContent = '30';
+      document.getElementById('cadeau-feedback').textContent = '';
+      document.getElementById('cadeau-start-knop').style.display = 'inline-block';
+      document.getElementById('cadeau-opnieuw').style.display = 'none';
+      cadeauScore = 0;
+      cadeauTijd = 30;
+      cadeauActief = false;
+    }
+
+    function stopCadeauSpel() {
+      cadeauActief = false;
+      if (cadeauTimer) { clearInterval(cadeauTimer); cadeauTimer = null; }
+      if (cadeauSpawn) { clearInterval(cadeauSpawn); cadeauSpawn = null; }
+    }
+
+    function startCadeauSpel() {
+      stopCadeauSpel();
+      cadeauScore = 0;
+      cadeauTijd = 30;
+      cadeauActief = true;
+      document.getElementById('cadeau-score').textContent = '0';
+      document.getElementById('cadeau-tijd').textContent = '30';
+      document.getElementById('cadeau-feedback').textContent = '';
+      document.getElementById('cadeau-veld').innerHTML = '';
+      document.getElementById('cadeau-start-knop').style.display = 'none';
+      document.getElementById('cadeau-opnieuw').style.display = 'none';
+
+      cadeauTimer = setInterval(() => {
+        cadeauTijd--;
+        document.getElementById('cadeau-tijd').textContent = cadeauTijd;
+        if (cadeauTijd <= 0) {
+          stopCadeauSpel();
+          document.getElementById('cadeau-feedback').textContent =
+            '🎉 Tijd is om! Je ving ' + cadeauScore + ' cadeautje' + (cadeauScore === 1 ? '' : 's') + '!';
+          document.getElementById('cadeau-opnieuw').style.display = 'inline-block';
+        }
+      }, 1000);
+
+      cadeauSpawn = setInterval(() => {
+        if (!cadeauActief) return;
+        maakCadeau();
+      }, 700);
+    }
+
+    function maakCadeau() {
+      const veld = document.getElementById('cadeau-veld');
+      if (!veld) return;
+      const cadeau = document.createElement('div');
+      const icons = ['🎁', '🎀', '🧸', '⛄', '🔔', '⭐'];
+      cadeau.textContent = icons[Math.floor(Math.random() * icons.length)];
+      cadeau.style.cssText = 'position:absolute; font-size:2.2rem; cursor:pointer; user-select:none; transition:transform 0.1s;';
+      cadeau.style.left = (10 + Math.random() * 75) + '%';
+      cadeau.style.top = '-10%';
+      const duur = 2.2 + Math.random() * 1.5;
+      cadeau.style.transition = 'top ' + duur + 's linear';
+
+      cadeau.onclick = function(e) {
+        e.stopPropagation();
+        if (!cadeauActief) return;
+        cadeauScore++;
+        document.getElementById('cadeau-score').textContent = cadeauScore;
+        cadeau.remove();
+      };
+
+      veld.appendChild(cadeau);
+      requestAnimationFrame(() => {
+        cadeau.style.top = '110%';
+      });
+
+      setTimeout(() => {
+        if (cadeau.parentNode) cadeau.remove();
+      }, duur * 1000 + 100);
+    }
+
+    // ========== KLAS-UITDAGING ==========
+    const klasUitdagingen = [
+      "🎄 Zing samen hardop: Jingle Bells!",
+      "🤝 Geef je buurman of buurvrouw een high-five",
+      "🎅 Doe allemaal de Kerstman na (ho ho ho!)",
+      "💃 Sta op en dans 10 seconden op je stoel",
+      "🤫 Fluister 'zalig kerstfeest' naar iemand naast je",
+      "🙌 Klap 5x in je handen – allemaal tegelijk",
+      "🦌 Doe alsof je een rendier bent met gewei",
+      "⭐ Wijs allemaal naar de kerstster (of het plafond)",
+      "🎁 Noem om de beurt iets wat je graag als cadeau zou willen",
+      "🍪 Wrijf over je buik en zeg: mmm, koekjes!",
+      "❄️ Doe alsof je in de sneeuw valt – zachtjes op je stoel",
+      "🎤 Zing het refrein van een kerstliedje dat je kent",
+      "😄 Maak het grootste lachende gezicht dat je kunt",
+      "👏 Geef jezelf een schouderklopje – goed gedaan!",
+      "🧦 Trek (denkbeeldig) warme kerstsokken aan",
+      "🔔 Maak het geluid van belletjes: ding-ding-ding!",
+      "👀 Kijk 5 seconden heel serieus, dan ineens heel vrolijk",
+      "🧍 Iedereen staat op… en gaat weer zitten",
+      "🌟 Vertel zachtjes aan je buur wat jouw favoriete kerstding is",
+      "🎉 Juich allemaal hard: 'Hoera voor de kerst!'"
+    ];
+    let klasTeller = 0;
+    let laatsteKlasIdx = -1;
+
+    function startKlas() {
+      verbergSpellen();
+      document.getElementById('klas-container').style.display = 'block';
+      klasTeller = 0;
+      laatsteKlasIdx = -1;
+      document.getElementById('klas-opdracht').textContent = 'Druk op de knop voor de eerste uitdaging…';
+      document.getElementById('klas-nummer').textContent = 'Uitdaging 0';
+    }
+
+    function nieuweKlasUitdaging() {
+      let idx;
+      do {
+        idx = Math.floor(Math.random() * klasUitdagingen.length);
+      } while (idx === laatsteKlasIdx && klasUitdagingen.length > 1);
+      laatsteKlasIdx = idx;
+      klasTeller++;
+      document.getElementById('klas-opdracht').textContent = klasUitdagingen[idx];
+      document.getElementById('klas-nummer').textContent = 'Uitdaging ' + klasTeller;
+    }
+  </script>
+</body>
+</html>
